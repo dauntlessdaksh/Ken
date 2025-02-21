@@ -13,9 +13,9 @@ struct ContributionGridView: View {
     let contributions: [LeetCode.UserCalendar.DailyContribution]
     
     //
-    private let cellSize: CGFloat = 12 
-    private let spacing: CGFloat = 4 
-    private let monthSpacing: CGFloat = 24 
+    private let cellSize: CGFloat = 11
+    private let spacing: CGFloat = 3
+    private let monthSpacing: CGFloat = 10
     private let monthsToShow = 3
     
     
@@ -88,34 +88,9 @@ struct ContributionGridView: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            
-            HStack {
-                Text("Contribution Activity")
-                    .font(.system(size: 15, weight: .semibold))
-                Spacer()
-                Text("Last 3 months")
-                    .font(.system(size: 13))
-                    .foregroundColor(.secondary)
-            }
-            .padding(.bottom, 4)
-            
-            
             HStack(alignment: .top, spacing: monthSpacing) {
-                
-                VStack(alignment: .leading, spacing: spacing) {
-                    Color.clear.frame(height: 18) 
-                    ForEach(weekdayLabels.indices, id: \.self) { index in
-                        Text(weekdayLabels[index])
-                            .font(.system(size: 11))
-                            .foregroundColor(.secondary)
-                            .frame(width: 20, alignment: .leading)
-                    }
-                }
-                
-                
                 ForEach(monthlyContributions, id: \.0) { month, weeks in
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(month)
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(.secondary)
@@ -144,13 +119,7 @@ struct ContributionGridView: View {
                         }
                     }
                 }
-            }
         }
-        .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color(.systemBackground))
-                .shadow(color: Color.black.opacity(0.05), radius: 10, x: 0, y: 2)
-        )
+            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
     }
 }
