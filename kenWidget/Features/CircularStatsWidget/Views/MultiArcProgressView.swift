@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct MultiArcProgressView: View {
-    @Environment(\.widgetFamily) var family
     let easyProgress: Double
     let mediumProgress: Double
     let hardProgress: Double
@@ -57,11 +56,11 @@ struct MultiArcProgressView: View {
             
             VStack {
                     Text("\(solvedQuestion)")
-                    .font(.system(size: family == .systemSmall ? 16 : 18,design: .monospaced))
+                    .font(.system(size: 18,design: .monospaced))
                     .fontWeight(.bold)
                             
                     Text("/\(totalQuestions)")
-                    .font(.system(size: family == .systemSmall ? 13 : 15,design: .monospaced))
+                    .font(.system(size:  15,design: .monospaced))
                     .foregroundColor(.gray)
             }
         }
